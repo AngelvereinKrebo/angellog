@@ -53,7 +53,7 @@ bar('bissWeatherBars',ratio(cs,ss,['<5 °C','5–10 °C','10–15 °C','15–20 
 bar('bissPressureBars',ratio(cs,ss,['<990','990–1000','1000–1010','1010–1020','1020–1030','1030+'],s=>idx(s.pressure,[990,1000,1010,1020,1030]),c=>idx(parent(c).pressure,[990,1000,1010,1020,1030])),true);
 const cond=w=>{const v=String(w||'').toLowerCase();return /sonn|klar/.test(v)?0:/bewöl|wolken|cloud/.test(v)?1:/regen|rain|schauer/.test(v)?2:v?3:-1};bar('bissConditionBars',ratio(cs,ss,['Sonnig','Bewölkt','Regen','Wechselhaft'],s=>cond(s.weather),c=>cond(parent(c).weather)),true);
 bar('bissWindBars',ratio(cs,ss,['0–5 km/h','5–15 km/h','15–25 km/h','25–40 km/h','40+ km/h'],s=>idx(s.wind_speed,[5,15,25,40]),c=>idx(parent(c).wind_speed,[5,15,25,40])),true);
-bar('bissLureBars',bins(cs,['0–5 m','5–10 m','10–20 m','20–30 m','30–40 m','40–50 m','50–60 m','60+ m'],c=>idx(c.lure_depth,[5,10,20,30,40,50,60])));
+bar('bissLureBars',bins(cs,['0-5 m', '5-10 m', '10-15 m', '15-20 m', '20-25 m', '25-30 m', '30-35 m', '35-40 m', '40-45 m', '45-50 m', '50+ m'],c=>idx(c.lure_depth,[5, 10, 15, 20, 25, 30, 35, 40, 45, 50])));
 bar('bissWaterBars',bins(cs,['0–10 m','10–20 m','20–40 m','40–60 m','60+ m'],c=>idx(c.water_depth,[10,20,40,60])));
 const methods=new Map();cs.forEach(c=>{const k=c.method||parent(c).method||'Unbekannt';methods.set(k,(methods.get(k)||0)+qty(c))});bar('bissMethodBars',[...methods].sort((a,b)=>b[1]-a[1]).slice(0,12));
 const places=new Map();cs.forEach(c=>{const k=String(parent(c).internal_place||'Ohne Ortsangabe').trim();places.set(k,(places.get(k)||0)+qty(c))});bar('bissGpsBars',[...places].sort((a,b)=>b[1]-a[1]).slice(0,15));
